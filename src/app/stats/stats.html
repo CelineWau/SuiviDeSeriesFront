@@ -101,7 +101,7 @@
 
   <div class="ligne-graphiques">
     <div class="bloc-graphique">
-      <h2 class="titre-section">📖 Les couvées dévorés, année après année</h2>
+      <h2 class="titre-section">📖 Les couvées dévorées, année après année</h2>
       <div class="conteneur-barres">
         @for (ligne of repartitionSeriesCommenceesParAnnee; track ligne.annee) {
           <div class="ligne-barre">
@@ -110,6 +110,24 @@
                 <div
                   class="barre-remplie"
                   [style.width.%]="calculerLargeurBarreAnnee(ligne.nombre, repartitionSeriesCommenceesParAnnee)"
+                ></div>
+              </div>
+            <span class="valeur-barre">{{ ligne.nombre }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="bloc-graphique">
+      <h2 class="titre-section">📖 Les couvées éclose et dévorées dans l'année</h2>
+      <div class="conteneur-barres">
+        @for (ligne of repartitionSeriesCommenceesEtFiniesParAnnee; track ligne.annee) {
+          <div class="ligne-barre">
+            <span class="label-barre">{{ ligne.annee }}</span>
+            <div class="piste-barre">
+                <div
+                  class="barre-remplie"
+                  [style.width.%]="calculerLargeurBarreAnnee(ligne.nombre, repartitionSeriesCommenceesEtFiniesParAnnee)"
                 ></div>
               </div>
             <span class="valeur-barre">{{ ligne.nombre }}</span>

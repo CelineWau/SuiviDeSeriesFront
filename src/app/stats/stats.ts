@@ -35,6 +35,7 @@ export class Stats implements OnInit{
   repartitionCategorieNature: RepartitionCategorieData[] = [];
   repartitionLivreParAnnee: NombreParAnneeData[] = [];
   repartitionSeriesCommenceesParAnnee: NombreParAnneeData[] = [];
+  repartitionSeriesCommenceesEtFiniesParAnnee: NombreParAnneeData[] = [];
 
   constructor(private serieService: Serie, private livreService: Livre, private cdr: ChangeDetectorRef){}
 
@@ -52,6 +53,7 @@ export class Stats implements OnInit{
     this.chargerRepartitionNature();
     this.chargerLivreParAnnee();
     this.chargerSeriesCommenceesParAnnee();
+    this.chargerSeriesCommenceesEtFiniesParAnnee();
     }
 
   chargerSeriesLesPlusLongues(): void {
@@ -149,6 +151,13 @@ export class Stats implements OnInit{
   chargerSeriesCommenceesParAnnee(): void {
     this.serieService.getSeriesCommenceesParAnnee().subscribe(data => {
       this.repartitionSeriesCommenceesParAnnee = data;
+      this.cdr.detectChanges();
+    });
+  }
+
+  chargerSeriesCommenceesEtFiniesParAnnee(): void {
+    this.serieService.getSerieCommenceesEtFiniesAnnee().subscribe(data => {
+      this.repartitionSeriesCommenceesEtFiniesParAnnee = data;
       this.cdr.detectChanges();
     });
   }
