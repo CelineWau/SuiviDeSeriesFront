@@ -133,6 +133,10 @@ export class Serie {
     return this.http.get<NombreParAnneeData[]>(`${this.apiUrl}/seriesCommenceesEtFiniesAnnee`);
   }
 
+  getSeriesSeulTomeUnParAnnee(): Observable<NombreParAnneeData[]>{
+    return this.http.get<NombreParAnneeData[]>(`${this.apiUrl}/seriesAvecSeulTomeUnParAnnee`);
+  }
+
   creerSerie(serieData:any): Observable<any> {
     return this.http.post<any>(this.apiUrl, serieData);
   }

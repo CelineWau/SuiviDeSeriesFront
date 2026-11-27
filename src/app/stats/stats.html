@@ -135,6 +135,24 @@
         }
       </div>
     </div>
+
+    <div class="bloc-graphique">
+      <h2 class="titre-section">📖 Les couvées au dragon unique, année de leur éveil</h2>
+      <div class="conteneur-barres">
+        @for (ligne of repartitionSeriesSeulTomeUnParAnnee; track ligne.annee) {
+          <div class="ligne-barre">
+            <span class="label-barre">{{ ligne.annee }}</span>
+            <div class="piste-barre">
+                <div
+                  class="barre-remplie"
+                  [style.width.%]="calculerLargeurBarreAnnee(ligne.nombre, repartitionSeriesSeulTomeUnParAnnee)"
+                ></div>
+              </div>
+            <span class="valeur-barre">{{ ligne.nombre }}</span>
+          </div>
+        }
+      </div>
+    </div>
   </div>
 
   <div class="conteneur-cote-a-cote">
